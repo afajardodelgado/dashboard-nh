@@ -1,38 +1,169 @@
+/* Qcells Design Language - Global Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #F5F5F5;
+  color: #0A0A0A;
+}
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+  min-width: 1384px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* Global Navigation Bar - 60px height per Qcells Design */
+.app-header {
+  height: 60px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E5E5E5;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-.App-link {
-  color: #61dafb;
+.header-content {
+  width: 100%;
+  max-width: 1384px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.header-title {
+  /* Headline-02-l: 20px, line-height 24-28px, weight: l (Semibold) */
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #0A0A0A;
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+/* Tabs Navigation */
+.app-tabs {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E5E5E5;
+  display: flex;
+  gap: 0;
+  padding: 0 24px;
+  position: sticky;
+  top: 60px;
+  z-index: 90;
+}
+
+.tab-button {
+  height: 48px;
+  padding: 0 24px;
+  background-color: transparent;
+  color: #8B8B8B;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.tab-button:hover {
+  color: #00C6C1;
+  background-color: rgba(0, 198, 193, 0.05);
+}
+
+.tab-button.active {
+  color: #00C6C1;
+  border-bottom-color: #00C6C1;
+}
+
+/* Primary Button - Qcells Design */
+.btn-primary {
+  /* Regular button: 48px height */
+  height: 48px;
+  padding: 0 24px;
+  background-color: #00C6C1;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+  background-color: #00B0AC;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:active {
+  background-color: #009A96;
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:disabled {
+  background-color: #E5E5E5;
+  color: #8B8B8B;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Main Content Area */
+.app-main {
+  flex: 1;
+  padding: 24px;
+  background-color: #F5F5F5;
+}
+
+/* Hide header when printing */
+@media print {
+  .app-header {
+    display: none;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .app-main {
+    padding: 0;
+    background-color: #FFFFFF;
+  }
+  
+  .App {
+    min-width: unset;
+    min-height: unset;
   }
 }

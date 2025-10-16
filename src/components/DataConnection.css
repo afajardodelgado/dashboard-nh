@@ -1,0 +1,326 @@
+/* Data Connection Container */
+.data-connection {
+  width: 100%;
+  max-width: 1384px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Connection Header */
+.connection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #E5E5E5;
+}
+
+.connection-title {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 36px;
+  color: #0A0A0A;
+  margin: 0;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.status-connected {
+  background-color: #10B981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.status-indicator.status-error {
+  background-color: #EF4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+.status-indicator.status-unknown {
+  background-color: #8B8B8B;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.status-text {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0A0A0A;
+}
+
+/* Connection Info Section */
+.connection-info {
+  background-color: #FAFAFA;
+  border: 1px solid #E5E5E5;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.info-title {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0A0A0A;
+  margin: 0 0 16px 0;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  gap: 8px;
+}
+
+.info-label {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8B8B8B;
+}
+
+.info-value {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #0A0A0A;
+  font-family: 'Courier New', monospace;
+}
+
+/* Query Section */
+.query-section {
+  margin-bottom: 24px;
+}
+
+.query-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.query-title {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0A0A0A;
+  margin: 0;
+}
+
+.sample-queries {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sample {
+  height: 32px;
+  padding: 0 12px;
+  background-color: #FFFFFF;
+  color: #00C6C1;
+  border: 1px solid #00C6C1;
+  border-radius: 4px;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sample:hover {
+  background-color: #00C6C1;
+  color: #FFFFFF;
+}
+
+.query-input {
+  width: 100%;
+  min-height: 180px;
+  padding: 16px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #0A0A0A;
+  background-color: #F5F5F5;
+  border: 2px solid #E5E5E5;
+  border-radius: 6px;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.query-input:focus {
+  outline: none;
+  border-color: #00C6C1;
+  background-color: #FFFFFF;
+}
+
+.btn-execute {
+  margin-top: 12px;
+  height: 48px;
+  padding: 0 32px;
+  background-color: #00C6C1;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-execute:hover:not(:disabled) {
+  background-color: #00B0AC;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-execute:active:not(:disabled) {
+  background-color: #009A96;
+  transform: translateY(1px);
+}
+
+.btn-execute:disabled {
+  background-color: #E5E5E5;
+  color: #8B8B8B;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Result Section */
+.result-section {
+  margin-top: 24px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid #E5E5E5;
+}
+
+.result-section.success {
+  border-color: #10B981;
+}
+
+.result-section.error {
+  border-color: #EF4444;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background-color: #FAFAFA;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.result-title {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.result-section.success .result-title {
+  color: #10B981;
+}
+
+.result-section.error .result-title {
+  color: #EF4444;
+}
+
+.execution-time {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  color: #8B8B8B;
+}
+
+.result-data {
+  padding: 20px;
+  background-color: #FFFFFF;
+}
+
+.table-container {
+  overflow-x: auto;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+}
+
+.result-table th {
+  background-color: #00C6C1;
+  color: #FFFFFF;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.result-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #E5E5E5;
+  color: #0A0A0A;
+}
+
+.result-table tr:hover {
+  background-color: #FAFAFA;
+}
+
+.null-value {
+  color: #8B8B8B;
+  font-style: italic;
+}
+
+.no-results {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: #8B8B8B;
+  text-align: center;
+  padding: 20px;
+}
+
+.error-message {
+  padding: 20px;
+  background-color: #FEF2F2;
+}
+
+.error-message pre {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  color: #EF4444;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

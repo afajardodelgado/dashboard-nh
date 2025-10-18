@@ -1,74 +1,95 @@
 /**
  * Snowflake Service
- * 
- * NOTE: Direct Snowflake connection from React is not recommended for production.
- * The snowflake-sdk package is designed for Node.js backend use.
- * 
- * RECOMMENDED APPROACH:
- * 1. Create a backend API (Node.js/Express) that uses snowflake-sdk
- * 2. Frontend calls the backend API endpoints
- * 3. Backend handles authentication and queries securely
- * 
- * For now, this service provides mock data structure and interface.
+ * Connects to the backend API for Snowflake data
  */
 
-export interface MetricData {
-  id: string;
-  name: string;
-  value: number | string;
-  unit?: string;
-  timestamp?: Date;
-  description?: string;
+const API_BASE_URL = 'http://localhost:3001';
+
+export interface CommunityStageCounts {
+  PHASE: string;
+  STAGE_PROGRESSION: string | null;
+  'NUMBER OF COMMUNITIES': number;
+  'TOTAL HOMES': number;
 }
 
-export interface DashboardData {
-  metrics: MetricData[];
-  lastUpdated: Date;
+export interface DashboardMetrics {
+  communityStageCounts: CommunityStageCounts[];
+}
+
+export interface DashboardResponse {
+  success: boolean;
+  metrics: DashboardMetrics;
+  lastUpdated: string;
+}
+
+export interface TrenchingData {
+  TRENCH_MONTH: string;
+  PROJECT_COUNT: number;
+}
+
+export interface TrenchingResponse {
+  success: boolean;
+  metric: string;
+  data: TrenchingData[];
+  lastUpdated: string;
+  rowCount: number;
 }
 
 /**
- * Mock data for development
- * Replace with actual API calls to backend
+ * Fetch all dashboard metrics from backend
  */
-export const fetchDashboardData = async (): Promise<DashboardData> => {
-  // Simulate API delay
-  await new Promise(resolve => setTimeout(resolve, 500));
+export const fetchDashboardMetrics = async (): Promise<DashboardResponse> => {
+  const response = await fetch(`${API_BASE_URL}/api/dashboard/metrics`);
   
-  return {
-    metrics: [
-      {
-        id: 'metric-1',
-        name: 'Total Energy Production',
-        value: 0,
-        unit: 'kWh',
-        timestamp: new Date(),
-        description: 'Total energy produced today'
-      }
-    ],
-    lastUpdated: new Date()
-  };
+  if (!response.ok) {
+    throw new Error('Failed to fetch dashboard metrics');
+  }
+  
+  return response.json();
 };
 
 /**
- * Future: Connect to backend API
- * 
- * Example implementation:
- * 
- * export const fetchDashboardData = async (): Promise<DashboardData> => {
- *   const response = await fetch('/api/dashboard/metrics', {
- *     headers: {
- *       'Authorization': `Bearer ${token}`
- *     }
- *   });
- *   
- *   if (!response.ok) {
- *     throw new Error('Failed to fetch dashboard data');
- *   }
- *   
- *   return response.json();
- * };
+ * Fetch community stage counts metric
  */
+export const fetchCommunityStageCounts = async () => {
+  const response = await fetch(`${API_BASE_URL}/api/dashboard/community-stage-counts`);
+  
+  if (!response.ok) {
+    throw new Error('Failed to fetch community stage counts');
+  }
+  
+  return response.json();
+};
+
+/**
+ * Fetch trenching per month data
+ */
+export const fetchTrenchingData = async (): Promise<TrenchingResponse> => {
+  const response = await fetch(`${API_BASE_URL}/api/dashboard/trenching-per-month`);
+  
+  if (!response.ok) {
+    throw new Error('Failed to fetch trenching data');
+  }
+  
+  return response.json();
+};
+
+/**
+ * Test Snowflake connection
+ */
+export const testSnowflakeConnection = async () => {
+  const response = await fetch(`${API_BASE_URL}/api/health`);
+  
+  if (!response.ok) {
+    throw new Error('Failed to connect to backend');
+  }
+  
+  return response.json();
+};
 
 export const SnowflakeService = {
-  fetchDashboardData
+  fetchDashboardMetrics,
+  fetchCommunityStageCounts,
+  fetchTrenchingData,
+  testSnowflakeConnection
 };

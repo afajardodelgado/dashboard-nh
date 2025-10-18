@@ -46,18 +46,196 @@
   margin: 0;
 }
 
-/* Metrics Grid */
-.metrics-grid {
+/* Total Communities Header */
+.total-communities-header {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 24px;
+  padding: 16px 0 24px 0;
+  border-bottom: 1px solid #E5E5E5;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.total-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.total-label {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #8B8B8B;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.total-value {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: #0A0A0A;
+  margin: 0;
+}
+
+.total-ytd {
+  font-size: 20px;
+  font-weight: 400;
+  color: #8B8B8B;
+  margin-left: 8px;
+}
+
+/* Unified Progress Flow */
+.unified-flow-container {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 48px 0;
+  overflow-x: auto;
+}
+
+.unified-stage-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  width: 180px;
+  margin-right: 60px;
+  position: relative;
+}
+
+.unified-stage-item.closed-lost-item {
+  margin-left: 40px;
+}
+
+.unified-stage-item:last-child {
+  margin-right: 0;
+}
+
+.unified-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 3px solid #4A90E2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.unified-circle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.unified-number {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0A0A0A;
+  line-height: 1;
+}
+
+.unified-stage-title {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0A0A0A;
+  text-align: center;
+  max-width: 180px;
+  line-height: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin: 0;
+}
+
+.unified-stage-substages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 180px;
+  min-height: 60px;
+  justify-content: flex-start;
+}
+
+.unified-substage {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  color: #8B8B8B;
+  text-align: center;
+  line-height: 13px;
+}
+
+.home-count-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #E5E5E5;
+  width: 100%;
+}
+
+.home-count-label {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  color: #8B8B8B;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.home-count-value {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0A0A0A;
+  text-align: center;
+  line-height: 1;
+}
+
+.unified-arrow {
+  font-size: 40px;
+  color: #0A0A0A;
+  font-weight: 300;
+  flex: 0 0 auto;
+  width: 60px;
+  text-align: center;
+  align-self: flex-start;
+  margin: 0;
+  margin-top: 16px;
+  margin-right: 0;
+  margin-left: -60px;
+}
+
+
+.dashboard-last-updated {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #8B8B8B;
+  margin: 8px 0 0 0;
 }
 
 /* Metric Placeholder */
 .metric-placeholder {
   grid-column: 1 / -1;
-  min-height: 204px; /* Module with 4 rows */
+  min-height: 204px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -66,6 +244,11 @@
   border: 2px dashed #E5E5E5;
   border-radius: 8px;
   padding: 48px 24px;
+}
+
+.metric-placeholder.error {
+  background-color: #FFF5F5;
+  border-color: #FED7D7;
 }
 
 .placeholder-text {
@@ -84,6 +267,58 @@
   line-height: 20px;
   color: #8B8B8B;
   margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .unified-flow-container {
+    overflow-x: auto;
+    padding-bottom: 16px;
+  }
+  
+  .unified-stage-item {
+    min-width: 160px;
+  }
+  
+  .unified-circle {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .unified-number {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 16px 0;
+  }
+  
+  .dashboard-title {
+    font-size: 24px;
+    line-height: 28px;
+  }
+  
+  .unified-flow-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+  
+  .unified-arrow {
+    display: none;
+  }
+  
+  .unified-stage-item {
+    width: 100%;
+    max-width: 300px;
+    margin: 0;
+  }
+  
+  .unified-stage-item.closed-lost-item {
+    margin-left: 0;
+  }
 }
 
 /* Footer Logo - Salesforce in Lower Left */
@@ -115,8 +350,20 @@
   .dashboard-grid {
     page-break-inside: avoid;
     min-height: 10in;
-    display: flex;
-    flex-direction: column;
+  }
+  
+  .unified-flow-container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .unified-stage-item {
+    width: auto;
+    margin: 16px;
+  }
+  
+  .unified-arrow {
+    display: none;
   }
   
   .footer-logo {

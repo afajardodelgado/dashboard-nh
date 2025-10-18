@@ -24,6 +24,23 @@ Node.js/Express backend API with Snowflake integration.
    npm run dev
    ```
 
+## Project Structure
+
+```
+server/
+├── config/
+│   └── snowflake.js          # Snowflake configuration and query executor
+├── routes/
+│   ├── health.js             # Health check endpoints
+│   ├── snowflake.js          # Snowflake testing endpoints
+│   └── dashboard.js          # Dashboard metrics endpoints
+├── server.js                 # Main application entry point
+├── .env                      # Environment variables
+└── package.json              # Dependencies
+```
+
+**📖 For detailed routes documentation, see [ROUTES_STRUCTURE.md](./ROUTES_STRUCTURE.md)**
+
 ## API Endpoints
 
 ### Health Check
@@ -50,10 +67,18 @@ GET /api/snowflake/connection
 Returns Snowflake connection configuration (without password).
 
 ### Dashboard Metrics
+
+#### Community Stage Counts
+```
+GET /api/dashboard/community-stage-counts
+```
+Returns community counts grouped by sales stage/phase.
+
+#### All Metrics Combined
 ```
 GET /api/dashboard/metrics
 ```
-Returns dashboard metrics (to be implemented with specific queries).
+Returns all dashboard metrics in a single response.
 
 ## Configuration
 
